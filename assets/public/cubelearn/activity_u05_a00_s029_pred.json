@@ -1,0 +1,20 @@
+{
+ "task": "activity",
+ "sample_id": "cubelearn_har_u05_a00_s029",
+ "true_label": "Marching on the spot",
+ "predicted_label": "Marching on the spot",
+ "top": [
+  {
+   "label": "Marching on the spot",
+   "score": 0.9995
+  },
+  {
+   "label": "Sweeping the floor with the right hand",
+   "score": 0.0002
+  },
+  {
+   "label": "Rubbing left arm with right hand",
+   "score": 0.0001
+  }
+ ]
+}

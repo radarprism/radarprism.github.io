@@ -1,0 +1,156 @@
+{
+  "links": {
+    "paper": "",
+    "code": ""
+  },
+  "slots": {
+    "hero-video": null,
+    "pi-video": null
+  },
+  "lists": {
+    "hupr": [
+      {
+        "id": "16_100",
+        "title": "Sequence 16",
+        "video": "assets/public/hupr/16_100.mp4",
+        "poster": "assets/public/hupr/16_100.png",
+        "caption": "Mean joint error 6.7 px over 10 s."
+      },
+      {
+        "id": "248_100",
+        "title": "Sequence 248",
+        "video": "assets/public/hupr/248_100.mp4",
+        "poster": "assets/public/hupr/248_100.png",
+        "caption": "Mean joint error 6.1 px over 10 s."
+      },
+      {
+        "id": "42_100",
+        "title": "Sequence 42",
+        "video": "assets/public/hupr/42_100.mp4",
+        "poster": "assets/public/hupr/42_100.png",
+        "caption": "Mean joint error 6.1 px over 10 s."
+      }
+    ],
+    "fourtu": [
+      {
+        "id": "p6_distance_40_cm_m4",
+        "title": "0.4 m",
+        "tab": "0.4 m",
+        "vitals": "assets/public/fourtu/p6_distance_40_cm_m4_vitals.json",
+        "image": "assets/public/fourtu/p6_distance_40_cm_m4.png",
+        "alt": "Chest displacement, respiration spectrum, heart-rate spectrogram with the tracked heart rate, and breathing-band range evidence over 60 s.",
+        "caption": "Heart rate 74.9 vs 73.0 bpm; respiration 21.2 vs 21.0 bpm; range 41.7 vs 40 cm."
+      },
+      {
+        "id": "p10_distance_80_cm_m1",
+        "title": "0.8 m",
+        "tab": "0.8 m",
+        "vitals": "assets/public/fourtu/p10_distance_80_cm_m1_vitals.json",
+        "image": "assets/public/fourtu/p10_distance_80_cm_m1.png",
+        "alt": "Chest displacement, respiration spectrum, heart-rate spectrogram with the tracked heart rate, and breathing-band range evidence over 60 s.",
+        "caption": "Heart rate 83.8 vs 83.0 bpm; respiration 10.6 vs 11.0 bpm; range 82.6 vs 80 cm."
+      },
+      {
+        "id": "p4_distance_120_cm_m4",
+        "title": "1.2 m",
+        "tab": "1.2 m",
+        "vitals": "assets/public/fourtu/p4_distance_120_cm_m4_vitals.json",
+        "image": "assets/public/fourtu/p4_distance_120_cm_m4.png",
+        "alt": "Chest displacement, respiration spectrum, heart-rate spectrogram with the tracked heart rate, and breathing-band range evidence over 60 s.",
+        "caption": "Heart rate 61.8 vs 60.0 bpm; respiration 15.3 vs 15.5 bpm; range 118.0 vs 120 cm."
+      },
+      {
+        "id": "p7_distance_160_cm_m3",
+        "title": "1.6 m",
+        "tab": "1.6 m",
+        "vitals": "assets/public/fourtu/p7_distance_160_cm_m3_vitals.json",
+        "image": "assets/public/fourtu/p7_distance_160_cm_m3.png",
+        "alt": "Chest displacement, respiration spectrum, heart-rate spectrogram with the tracked heart rate, and breathing-band range evidence over 60 s.",
+        "caption": "Heart rate 61.2 vs 63.0 bpm; respiration 11.3 vs 10.0 bpm; range 159.7 vs 160 cm."
+      }
+    ],
+    "ours_settings": [],
+    "ours_pose": [],
+    "ours_vitals": [],
+    "ours_positions": [],
+    "pi_photos": [],
+    "cubelearn_activity": [
+      {
+        "id": "activity_u00_a00_s021",
+        "title": "Marching on the spot",
+        "image": "assets/public/cubelearn/activity_u00_a00_s021_views.png",
+        "alt": "Range profile (time by range), Doppler (time by velocity) and angle (angle by range) views in dB, and the composed edges C_ij of this sample.",
+        "pred": "assets/public/cubelearn/activity_u00_a00_s021_pred.json",
+        "caption": "Marching on the spot, correct (score 0.9996)."
+      },
+      {
+        "id": "activity_u05_a00_s029",
+        "title": "Marching on the spot",
+        "image": "assets/public/cubelearn/activity_u05_a00_s029_views.png",
+        "alt": "Range profile (time by range), Doppler (time by velocity) and angle (angle by range) views in dB, and the composed edges C_ij of this sample.",
+        "pred": "assets/public/cubelearn/activity_u05_a00_s029_pred.json",
+        "caption": "Marching on the spot, correct (score 0.9995)."
+      },
+      {
+        "id": "activity_u00_a04_s018",
+        "title": "Sweeping the floor with the right hand",
+        "image": "assets/public/cubelearn/activity_u00_a04_s018_views.png",
+        "alt": "Range profile (time by range), Doppler (time by velocity) and angle (angle by range) views in dB, and the composed edges C_ij of this sample.",
+        "pred": "assets/public/cubelearn/activity_u00_a04_s018_pred.json",
+        "caption": "Sweeping the floor with the right hand, correct (score 0.9996)."
+      }
+    ],
+    "cubelearn_hand": [
+      {
+        "id": "hand_u00_a02_s026",
+        "title": "Slide Right",
+        "image": "assets/public/cubelearn/hand_u00_a02_s026_views.png",
+        "alt": "Range profile (time by range), Doppler (time by velocity) and angle (angle by range) views in dB, and the composed edges C_ij of this sample.",
+        "pred": "assets/public/cubelearn/hand_u00_a02_s026_pred.json",
+        "caption": "Slide Right, correct (score 0.9930)."
+      },
+      {
+        "id": "hand_u04_a11_s029",
+        "title": "Zoom Out",
+        "image": "assets/public/cubelearn/hand_u04_a11_s029_views.png",
+        "alt": "Range profile (time by range), Doppler (time by velocity) and angle (angle by range) views in dB, and the composed edges C_ij of this sample.",
+        "pred": "assets/public/cubelearn/hand_u04_a11_s029_pred.json",
+        "caption": "Zoom Out, correct (score 0.9916)."
+      },
+      {
+        "id": "hand_u01_a01_s012",
+        "title": "Pinch Pinky",
+        "image": "assets/public/cubelearn/hand_u01_a01_s012_views.png",
+        "alt": "Range profile (time by range), Doppler (time by velocity) and angle (angle by range) views in dB, and the composed edges C_ij of this sample.",
+        "pred": "assets/public/cubelearn/hand_u01_a01_s012_pred.json",
+        "caption": "Pinch Pinky, correct (score 0.9929)."
+      }
+    ],
+    "cubelearn_arm": [
+      {
+        "id": "arm_u00_a02_s017",
+        "title": "Front Lift",
+        "image": "assets/public/cubelearn/arm_u00_a02_s017_views.png",
+        "alt": "Range profile (time by range), Doppler (time by velocity) and angle (angle by range) views in dB, and the composed edges C_ij of this sample.",
+        "pred": "assets/public/cubelearn/arm_u00_a02_s017_pred.json",
+        "caption": "Front Lift, correct (score 0.9983)."
+      },
+      {
+        "id": "arm_u04_a11_s027",
+        "title": "Diagonal Down",
+        "image": "assets/public/cubelearn/arm_u04_a11_s027_views.png",
+        "alt": "Range profile (time by range), Doppler (time by velocity) and angle (angle by range) views in dB, and the composed edges C_ij of this sample.",
+        "pred": "assets/public/cubelearn/arm_u04_a11_s027_pred.json",
+        "caption": "Diagonal Down, correct (score 0.9982)."
+      },
+      {
+        "id": "arm_u00_a11_s026",
+        "title": "Diagonal Down",
+        "image": "assets/public/cubelearn/arm_u00_a11_s026_views.png",
+        "alt": "Range profile (time by range), Doppler (time by velocity) and angle (angle by range) views in dB, and the composed edges C_ij of this sample.",
+        "pred": "assets/public/cubelearn/arm_u00_a11_s026_pred.json",
+        "caption": "Diagonal Down, correct (score 0.9981)."
+      }
+    ]
+  }
+}

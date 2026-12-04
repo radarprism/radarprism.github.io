@@ -1,0 +1,20 @@
+{
+ "task": "arm",
+ "sample_id": "cubelearn_agr_u04_a11_s027",
+ "true_label": "Diagonal Down",
+ "predicted_label": "Diagonal Down",
+ "top": [
+  {
+   "label": "Diagonal Down",
+   "score": 0.9982
+  },
+  {
+   "label": "Forearm Down",
+   "score": 0.0008
+  },
+  {
+   "label": "Front Down",
+   "score": 0.0003
+  }
+ ]
+}

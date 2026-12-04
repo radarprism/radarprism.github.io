@@ -1,0 +1,20 @@
+{
+ "task": "hand",
+ "sample_id": "cubelearn_hgr_u01_a01_s012",
+ "true_label": "Pinch Pinky",
+ "predicted_label": "Pinch Pinky",
+ "top": [
+  {
+   "label": "Pinch Pinky",
+   "score": 0.9929
+  },
+  {
+   "label": "Zoom Out",
+   "score": 0.0013
+  },
+  {
+   "label": "Fist",
+   "score": 0.0012
+  }
+ ]
+}

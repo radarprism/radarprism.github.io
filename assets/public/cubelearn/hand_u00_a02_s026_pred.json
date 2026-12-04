@@ -1,0 +1,20 @@
+{
+ "task": "hand",
+ "sample_id": "cubelearn_hgr_u00_a02_s026",
+ "true_label": "Slide Right",
+ "predicted_label": "Slide Right",
+ "top": [
+  {
+   "label": "Slide Right",
+   "score": 0.993
+  },
+  {
+   "label": "Rub Backward",
+   "score": 0.0028
+  },
+  {
+   "label": "Slide Left",
+   "score": 0.0011
+  }
+ ]
+}

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RadarPrism</title>
+<meta name="description" content="RadarPrism: Splitting mmWave Signals into One Coordinate Graph for Multi-Task Human Sensing. One mmWave radar, one coordinate graph, eight sensing tasks.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="fixture-banner" class="fixture-banner" hidden>Test data: the samples on this page are synthetic and only check the players.</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="venue">MobiSys 2027 submission</p>
+    <h1>RadarPrism</h1>
+    <p class="subtitle">Splitting mmWave Signals into One Coordinate Graph for Multi-Task Human Sensing</p>
+    <p class="authors">
+      <span>Liyang Xiao</span><span>Qiben Yan</span>
+    </p>
+    <p class="affil">Michigan State University</p>
+    <nav class="buttons" aria-label="Links">
+      <a class="btn disabled" id="btn-paper" aria-disabled="true">Paper (coming soon)</a>
+      <a class="btn disabled" id="btn-code" aria-disabled="true">Code (coming soon)</a>
+      <a class="btn" href="#video">Video</a>
+      <a class="btn" href="#bibtex">BibTeX</a>
+    </nav>
+    <p class="tagline">One mmWave radar, one coordinate graph, eight sensing tasks.</p>
+  </div>
+</header>
+
+<main>
+
+<section id="video" class="wrap">
+  <div class="media-slot" data-slot="hero-video" data-fallback="assets/fig/fig_teaser.png" data-fallback-alt="Per-task models in prior systems; one coordinate graph for eight tasks in RadarPrism."></div>
+  <p class="caption" id="hero-caption">One recording from our radar, one coordinate graph, and the outputs of all eight tasks on the same time axis.</p>
+</section>
+
+<section class="wrap stats" aria-label="Key results">
+  <div class="stat"><span class="num">7 / 8</span><span class="lbl">tasks ranked first on four public datasets</span></div>
+  <div class="stat"><span class="num">93.4%</span><span class="lbl">activity and gestures with 10% of the training data (77.6% for a pretrained encoder)</span></div>
+  <div class="stat"><span class="num">85.0–88.6%</span><span class="lbl">in four real-world settings, trained only on public data (31.6–34.7% for the strongest baselines)</span></div>
+  <div class="stat"><span class="num">7.9 MB</span><span class="lbl">one model file for all eight tasks on a Raspberry Pi 4B</span></div>
+</section>
+
+<section id="abstract" class="wrap prose">
+  <h2>Abstract</h2>
+  <p>A single millimeter-wave (mmWave) radar can recognize activities and gestures, identify and locate people, estimate their poses, and monitor breathing and heartbeat. Yet current systems typically train a separate model for each task. Learning a shared representation across these tasks poses three challenges. The tasks require observation windows ranging from 0.2 to 60 seconds, radar features vary across users and sensing positions, and labeled data are scarce for each task.</p>
+  <p>We present RadarPrism, a multi-task radar system, where each radar view measures a pair of physical coordinates, such as time and velocity or range and angle. RadarPrism represents each observation as a coordinate graph, whose nodes are the bins of these coordinates and whose edges are the radar views. RadarPrism addresses the three challenges with three techniques.</p>
+  <p>First, measurement-sized coordinates give each coordinate its own resolution and window, allowing a single graph to support tasks with different observation windows. Second, person-rooted composition locates the person without labels and uses that location as the range origin. It combines views through shared time–range cells to capture relations such as which velocities occur at which angles. Third, closed-form readers make predictions for all eight tasks. Seven readers have closed-form solutions, and only the pose reader requires gradient descent.</p>
+  <p>Across four public datasets and four real-world settings, RadarPrism ranks first on seven of eight tasks against the baselines. With 10% of the training data, it achieves 93.4% accuracy on activity and gesture recognition, compared with 77.6% for a pretrained encoder. Trained solely on public data, RadarPrism achieves up to 88.6% accuracy on these tasks in real-world settings, compared with 34.7% for the strongest baselines.</p>
+</section>
+
+<section id="method" class="wrap">
+  <h2>Method</h2>
+
+  <figure class="fig narrow">
+    <img src="assets/fig/fig_concept.svg" alt="Radar views as pairs of physical coordinates, and the coordinate graph built from them." loading="lazy">
+    <figcaption><b>Key idea.</b> (a) Radar views measure pairs of physical coordinates. (b) RadarPrism represents each view as edges from shared time–range nodes and composes the views through these nodes.</figcaption>
+  </figure>
+
+  <figure class="fig">
+    <img src="assets/fig/fig_overview.svg" alt="Pipeline of RadarPrism from the front end to the task readers." loading="lazy">
+    <figcaption><b>Overview of RadarPrism.</b></figcaption>
+  </figure>
+
+  <div class="cards three">
+    <article class="card">
+      <h3>Measurement-sized coordinates</h3>
+      <p>Each coordinate gets its own resolution and window, from 0.2 s for the angle of the pose edges to 60 s for the slow-time frequency of breathing and heartbeat, so short and long tasks share one graph.</p>
+    </article>
+    <article class="card">
+      <h3>Person-rooted composition</h3>
+      <p>The person's range is estimated without labels and becomes the origin of the range nodes. Views are composed through the time–range cells they share, which recovers relations such as which velocities occur at which angles.</p>
+    </article>
+    <article class="card">
+      <h3>Closed-form readers</h3>
+      <p>Seven of the eight readers are ridge models or spectral estimators fitted in closed form on a CPU. A new user is calibrated in closed form from one labeled sample per class, and a new task needs only a new reader.</p>
+    </article>
+  </div>
+
+  <figure class="fig">
+    <img src="assets/fig/fig_graph.svg" alt="The coordinate graph: views become edges, the time by range backbone rooted at the person, and composition." loading="lazy">
+    <figcaption><b>The coordinate graph.</b> (a) Each view cell becomes an edge weighted by its power. (b) A time × range backbone rooted at the person, with motion, pose, and subject nodes. (c) A composed edge sums the paths v–b–θ through shared backbone nodes b.</figcaption>
+  </figure>
+
+  <figure class="fig narrow">
+    <img src="assets/fig/fig_compose.svg" alt="Composition on a synthetic scene, composed edges of two gestures, and the pose gain from composition." loading="lazy">
+    <figcaption><b>Fusion by composition.</b> (a) Per-view statistics vs. the composed velocity–angle map on a synthetic scene (circles: truth). (b) Class means of the composed edges C<sub>ij</sub> on CubeLearn for the arm gesture side lift (upper) and the hand gesture swipe left (lower), −1 (orange) to 1 (purple). (c) Pose views composed at the root range (box) and the drop in pose error with 95% CIs.</figcaption>
+  </figure>
+</section>
+
+<section id="public" class="wrap">
+  <h2>Samples from public datasets</h2>
+  <p class="lead">Samples are drawn at random from the test splits with a fixed seed, and every output comes from the same trained model as the paper. Each task shows typical samples, whose error lies between the 40th and 60th percentiles of the test set.</p>
+
+  <h3 class="sub">Activity and gestures (CubeLearn)</h3>
+  <p class="note">Each sample shows its three radar views and its composed edges C<sub>ij</sub> (R: range profile, D: Doppler, A: angle, M: multi-antenna motion), with the top-3 classes of the reader.</p>
+  <div class="tabs" data-tabs>
+    <div class="tab-buttons" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-tab="cl-activity">Activity</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="cl-hand">Hand gestures</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="cl-arm">Arm gestures</button>
+    </div>
+    <div class="tab-panel" id="cl-activity" role="tabpanel">
+      <div class="switch" data-list="cubelearn_activity" data-switch></div>
+      <div class="two-col figs">
+        <figure class="fig small"><img src="assets/public/cubelearn/activity_class_means.png" alt="Class means of the composed edges for the six activities." loading="lazy"><figcaption>Class means of C<sub>ij</sub> over the test set</figcaption></figure>
+        <figure class="fig small"><img src="assets/public/cubelearn/activity_confusion.png" alt="Confusion matrix of RadarPrism on the activity test set." loading="lazy"><figcaption>Confusion matrix on the test set</figcaption></figure>
+      </div>
+    </div>
+    <div class="tab-panel" id="cl-hand" role="tabpanel" hidden>
+      <div class="switch" data-list="cubelearn_hand" data-switch></div>
+      <div class="two-col figs">
+        <figure class="fig small"><img src="assets/public/cubelearn/hand_class_means.png" alt="Class means of the composed edges for the twelve hand gestures." loading="lazy"><figcaption>Class means of C<sub>ij</sub> over the test set</figcaption></figure>
+        <figure class="fig small"><img src="assets/public/cubelearn/hand_confusion.png" alt="Confusion matrix of RadarPrism on the hand-gesture test set." loading="lazy"><figcaption>Confusion matrix on the test set</figcaption></figure>
+      </div>
+    </div>
+    <div class="tab-panel" id="cl-arm" role="tabpanel" hidden>
+      <div class="switch" data-list="cubelearn_arm" data-switch></div>
+      <div class="two-col figs">
+        <figure class="fig small"><img src="assets/public/cubelearn/arm_class_means.png" alt="Class means of the composed edges for the twelve arm gestures." loading="lazy"><figcaption>Class means of C<sub>ij</sub> over the test set</figcaption></figure>
+        <figure class="fig small"><img src="assets/public/cubelearn/arm_confusion.png" alt="Confusion matrix of RadarPrism on the arm-gesture test set." loading="lazy"><figcaption>Confusion matrix on the test set</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub">2-D pose (HuPR)</h3>
+  <p class="note">Left: the camera frame with the RadarPrism skeleton (blue) and the camera reference (black). Right: the range–angle maps of the horizontal and vertical arrays that the pose reader receives. Each clip covers 10 s.</p>
+  <div class="switch" data-list="hupr" data-switch></div>
+
+  <h3 class="sub">Respiration and heart rate (4TU)</h3>
+  <div class="switch" data-list="fourtu" data-switch="side" data-desc="Each recording lasts 60 s. From top: chest displacement from the fine phase, respiration spectrum, heart-rate spectrogram with the tracked heart rate, and the breathing-band range evidence on the calibrated distance of the range reader. Select a distance to show its recording."></div>
+
+  <h3 class="sub">Results with all training data</h3>
+  <div class="table-scroll">
+  <table class="results">
+    <caption>Results on the public datasets with all training data (best in bold).</caption>
+    <thead>
+      <tr><th scope="col">Task (dataset)</th><th scope="col">Metric</th><th scope="col">Best baseline</th><th scope="col">RadarPrism</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Activity (CubeLearn)</td><td>Accuracy (%) ↑</td><td>URE <b>100.0</b></td><td class="rp"><b>100.0</b></td></tr>
+      <tr><td>Hand gestures (CubeLearn)</td><td>Accuracy (%) ↑</td><td>RDAT 96.1</td><td class="rp"><b>99.2</b></td></tr>
+      <tr><td>Arm gestures (CubeLearn)</td><td>Accuracy (%) ↑</td><td>URE 99.4</td><td class="rp"><b>99.9</b></td></tr>
+      <tr><td>2-D pose (HuPR)</td><td>MPJPE (px) ↓</td><td>HuPRNet 7.25</td><td class="rp"><b>7.14</b></td></tr>
+      <tr><td>Range (4TU)</td><td>MAE (cm) ↓</td><td>URE 4.06</td><td class="rp"><b>1.78</b></td></tr>
+      <tr><td>Respiration (4TU)</td><td>MAE (bpm) ↓</td><td>MUSIC 0.90</td><td class="rp"><b>0.56</b></td></tr>
+      <tr><td>Heart rate (4TU)</td><td>MAE (bpm) ↓</td><td><b>mmFormer 2.37</b></td><td class="rp">3.12</td></tr>
+      <tr><td>Identity (Emotion, gallery of 3)</td><td>Top-1 (%) ↑</td><td>ResNet-18 83.3</td><td class="rp"><b>93.8</b></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 class="sub">Results with 100%, 25%, and 10% of the training data</h3>
+  <div class="grid4">
+    <figure class="fig small"><img src="assets/fig/fig_eval_labels_act.png" alt="Activity accuracy with 100, 25 and 10 percent of the training data." loading="lazy"><figcaption>Activity</figcaption></figure>
+    <figure class="fig small"><img src="assets/fig/fig_eval_labels_hand.png" alt="Hand-gesture accuracy with less training data." loading="lazy"><figcaption>Hand gestures</figcaption></figure>
+    <figure class="fig small"><img src="assets/fig/fig_eval_labels_arm.png" alt="Arm-gesture accuracy with less training data." loading="lazy"><figcaption>Arm gestures</figcaption></figure>
+    <figure class="fig small"><img src="assets/fig/fig_eval_labels_pose.png" alt="Pose error with less training data." loading="lazy"><figcaption>2-D pose</figcaption></figure>
+    <figure class="fig small"><img src="assets/fig/fig_eval_labels_identity.png" alt="Identity accuracy with less training data." loading="lazy"><figcaption>Identity</figcaption></figure>
+    <figure class="fig small"><img src="assets/fig/fig_eval_labels_range.png" alt="Range error with less training data." loading="lazy"><figcaption>Range</figcaption></figure>
+    <figure class="fig small"><img src="assets/fig/fig_eval_labels_resp.png" alt="Respiration error with less training data." loading="lazy"><figcaption>Respiration</figcaption></figure>
+    <figure class="fig small"><img src="assets/fig/fig_eval_labels_hr.png" alt="Heart-rate error with less training data." loading="lazy"><figcaption>Heart rate</figcaption></figure>
+  </div>
+</section>
+
+<section id="ours" class="wrap">
+  <h2>Our recordings in four real-world settings</h2>
+  <p class="lead">Ten participants in an open lab, an office, a parked car, and a bedroom, with a 77 GHz TI IWR1843BOOST radar. RadarPrism and all baselines are trained only on the public datasets and tested here without refitting or calibration.</p>
+
+  <div class="grid4 photos">
+    <figure class="fig small"><img src="assets/photo/open_lab.png" alt="Open lab setting." loading="lazy"><figcaption>Open lab</figcaption></figure>
+    <figure class="fig small"><img src="assets/photo/office.png" alt="Office setting." loading="lazy"><figcaption>Office</figcaption></figure>
+    <figure class="fig small"><img src="assets/photo/parked_car.png" alt="Parked car setting." loading="lazy"><figcaption>Parked car</figcaption></figure>
+    <figure class="fig small"><img src="assets/photo/bedroom.png" alt="Bedroom setting." loading="lazy"><figcaption>Bedroom</figcaption></figure>
+  </div>
+
+  <h3 class="sub">Eight outputs in each setting</h3>
+  <div class="gallery wide" data-list="ours_settings"></div>
+
+  <h3 class="sub">2-D pose</h3>
+  <div class="gallery wide" data-list="ours_pose"></div>
+
+  <h3 class="sub">Respiration and heart rate</h3>
+  <div class="gallery wide" data-list="ours_vitals"></div>
+
+  <h3 class="sub">The root follows the person</h3>
+  <div class="gallery" data-list="ours_positions"></div>
+
+  <div class="table-scroll">
+  <table class="results">
+    <caption>Results in four real-world settings.</caption>
+    <thead>
+      <tr><th scope="col">Setting</th><th scope="col">Activity (%) ↑</th><th scope="col">Hand (%) ↑</th><th scope="col">Arm (%) ↑</th><th scope="col">MPJPE (px) ↓</th><th scope="col">Range (cm) ↓</th><th scope="col">Resp. (bpm) ↓</th><th scope="col">HR (bpm) ↓</th><th scope="col">ID (%) ↑</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Open lab</td><td>95.0</td><td>90.0</td><td>92.5</td><td>16.5</td><td>5.75</td><td>0.66</td><td>3.39</td><td>91.8</td></tr>
+      <tr><td>Office</td><td>80.0</td><td>75.0</td><td>85.0</td><td>15.9</td><td>5.96</td><td>0.68</td><td>3.27</td><td>87.1</td></tr>
+      <tr><td>Parked car</td><td>70.0</td><td>85.0</td><td>85.0</td><td>15.8</td><td>7.73</td><td>0.61</td><td>3.94</td><td>88.4</td></tr>
+      <tr><td>Bedroom</td><td>85.0</td><td>75.0</td><td>80.0</td><td>15.8</td><td>5.44</td><td>0.59</td><td>3.22</td><td>89.2</td></tr>
+      <tr class="rp"><td>All</td><td><b>87.9</b></td><td><b>85.0</b></td><td><b>88.6</b></td><td><b>16.2</b></td><td><b>6.02</b></td><td><b>0.65</b></td><td><b>3.43</b></td><td><b>90.3</b></td></tr>
+      <tr><td>Best baseline</td><td>34.7</td><td>32.6</td><td>31.6</td><td>20.9</td><td>6.84</td><td>2.74</td><td>5.35</td><td>82.1</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Best baseline: per task the strongest baseline on the public datasets (URE, RDAT, URE, HuPRNet, URE, MUSIC, mmFormer, ResNet-18), over all recordings. Identity uses a gallery of 10 people.</p>
+</section>
+
+<section id="pi" class="wrap">
+  <h2>Running on a Raspberry Pi 4B</h2>
+  <p class="lead">One process loads one 7.9 MB model and produces all eight outputs on four CPU threads of a Raspberry Pi 4B, from the raw ADC samples to the output.</p>
+  <div class="gallery" data-list="pi_photos"></div>
+  <div class="media-slot" data-slot="pi-video"></div>
+  <div class="two-col">
+    <figure class="fig"><img src="assets/fig/fig_eval_cost.png" alt="Latency, peak memory, and model size on the Raspberry Pi 4B." loading="lazy"><figcaption>Latency, memory, and model size on a Raspberry Pi 4B. RadarPrism Resp./HR bars include range.</figcaption></figure>
+    <ul class="facts">
+      <li><b>0.75 s</b> to classify a 2 s activity window (RDAT: 6.66 s)</li>
+      <li><b>0.29 s</b> per pose frame (HuPRNet: 26.97 s)</li>
+      <li><b>420 MB</b> peak memory for an activity window (RDAT: 890 MB)</li>
+      <li><b>8.7 ms</b> to calibrate a new user from one sample per class</li>
+      <li><b>8.07 s</b> for all eight outputs in one process, 4.74 s of them for the 60 s recording</li>
+    </ul>
+  </div>
+</section>
+
+<section id="bibtex" class="wrap">
+  <h2>BibTeX</h2>
+  <div class="bib">
+    <button class="copy" type="button" data-copy="bibtex-text">Copy</button>
+<pre id="bibtex-text">@misc{xiao2027radarprism,
+  title  = {RadarPrism: Splitting mmWave Signals into One Coordinate Graph
+            for Multi-Task Human Sensing},
+  author = {Xiao, Liyang and Yan, Qiben},
+  year   = {2027},
+  note   = {Under submission}
+}</pre>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap footer">
+  <p>Michigan State University. The study was approved by our institutional review board, and all participants gave informed consent. Our recordings are not released; this page shows results and visualizations computed from them.</p>
+</footer>
+
+<script src="js/players.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+ "task": "hand",
+ "sample_id": "cubelearn_hgr_u04_a11_s029",
+ "true_label": "Zoom Out",
+ "predicted_label": "Zoom Out",
+ "top": [
+  {
+   "label": "Zoom Out",
+   "score": 0.9916
+  },
+  {
+   "label": "Swipe Left",
+   "score": 0.0022
+  },
+  {
+   "label": "Pinch Pinky",
+   "score": 0.0016
+  }
+ ]
+}
