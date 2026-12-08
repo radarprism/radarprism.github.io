@@ -21,10 +21,7 @@
     </p>
     <p class="affil">Michigan State University</p>
     <nav class="buttons" aria-label="Links">
-      <a class="btn" href="#method">Method</a>
-      <a class="btn" href="#public">Public datasets</a>
-      <a class="btn" href="#ours">Real world</a>
-      <a class="btn" href="#bibtex">BibTeX</a>
+      <a class="btn" id="btn-code" href="https://github.com/radarprism"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Code</a>
     </nav>
     <p class="tagline">One mmWave radar, one coordinate graph, eight sensing tasks.</p>
   </div>
@@ -55,37 +52,38 @@
 <section id="method" class="wrap">
   <h2>Method</h2>
 
-  <figure class="fig narrow">
-    <img src="assets/fig/fig_concept.svg" alt="Radar views as pairs of physical coordinates, and the coordinate graph built from them." loading="lazy">
-    <figcaption><b>Key idea.</b> (a) Radar views measure pairs of physical coordinates. (b) RadarPrism represents each view as edges from shared time–range nodes and composes the views through these nodes.</figcaption>
-  </figure>
+  <div class="row">
+    <figure class="fig">
+      <img src="assets/fig/fig_concept.svg" alt="Radar views as pairs of physical coordinates, and the coordinate graph built from them." loading="lazy">
+      <figcaption><b>Key idea.</b> (a) Radar views measure pairs of physical coordinates. (b) RadarPrism represents each view as edges from shared time–range nodes and composes the views through these nodes.</figcaption>
+    </figure>
+    <div class="cards stack">
+      <article class="card">
+        <h3>Measurement-sized coordinates</h3>
+        <p>Each coordinate gets its own resolution and window, from 0.2 s for the angle of the pose edges to 60 s for the slow-time frequency of breathing and heartbeat, so short and long tasks share one graph.</p>
+      </article>
+      <article class="card">
+        <h3>Person-rooted composition</h3>
+        <p>The person's range is estimated without labels and becomes the origin of the range nodes. Views are composed through the time–range cells they share, which recovers relations such as which velocities occur at which angles.</p>
+      </article>
+      <article class="card">
+        <h3>Task-specific readers</h3>
+        <p>Lightweight readers predict each task from the shared graph, each at its own time scale. Classification and scalar estimation use closed-form readers fitted from few labels; only the pose reader and the learned residual require gradient descent. A new user is calibrated from one labeled sample per class, and a new task needs only a new reader.</p>
+      </article>
+    </div>
+  </div>
 
   <figure class="fig">
     <img src="assets/fig/fig_overview.svg" alt="Pipeline of RadarPrism from the front end to the task readers." loading="lazy">
     <figcaption><b>Overview of RadarPrism.</b></figcaption>
   </figure>
 
-  <div class="cards three">
-    <article class="card">
-      <h3>Measurement-sized coordinates</h3>
-      <p>Each coordinate gets its own resolution and window, from 0.2 s for the angle of the pose edges to 60 s for the slow-time frequency of breathing and heartbeat, so short and long tasks share one graph.</p>
-    </article>
-    <article class="card">
-      <h3>Person-rooted composition</h3>
-      <p>The person's range is estimated without labels and becomes the origin of the range nodes. Views are composed through the time–range cells they share, which recovers relations such as which velocities occur at which angles.</p>
-    </article>
-    <article class="card">
-      <h3>Task-specific readers</h3>
-      <p>Lightweight readers predict each task from the shared graph, each at its own time scale. Classification and scalar estimation use closed-form readers fitted from few labels; only the pose reader and the learned residual require gradient descent. A new user is calibrated from one labeled sample per class, and a new task needs only a new reader.</p>
-    </article>
-  </div>
-
   <figure class="fig">
     <img src="assets/fig/fig_graph.svg" alt="The coordinate graph: views become edges, the time by range backbone rooted at the person, and composition." loading="lazy">
     <figcaption><b>The coordinate graph.</b> (a) Each view cell becomes an edge weighted by its power. (b) A time × range backbone rooted at the person, with motion, pose, and subject nodes. (c) A composed edge sums the paths v–b–θ through shared backbone nodes b.</figcaption>
   </figure>
 
-  <figure class="fig narrow">
+  <figure class="fig side">
     <img src="assets/fig/fig_compose.svg" alt="Composition on a synthetic scene, composed edges of two gestures, and the pose gain from composition." loading="lazy">
     <figcaption><b>Fusion by composition.</b> (a) Per-view statistics vs. the composed velocity–angle map on a synthetic scene (circles: truth). (b) Class means of the composed edges C<sub>ij</sub> on CubeLearn for the arm gesture side lift (upper) and the hand gesture swipe left (lower), −1 (orange) to 1 (purple). (c) Pose views composed at the root range (box) and the drop in pose error with 95% CIs.</figcaption>
   </figure>
@@ -177,13 +175,6 @@
     <figure class="fig small"><img src="assets/photo/bedroom.png" alt="Bedroom setting." loading="lazy"><figcaption>Bedroom</figcaption></figure>
   </div>
 
-  <h3 class="sub">Protocol</h3>
-  <ul class="facts">
-    <li><b>Seven conditions.</b> In the open lab, each participant sits and stands at 1.5 m and 3 m. Participants sit at 1.5 m in the office and at 1 m in the parked car, and lie at 1.5 m in the bedroom.</li>
-    <li><b>490 recordings of 60 s.</b> In each condition, one still recording and six CubeLearn actions: clapping and waving the right hand (activity), swiping left and right (arm gestures), and sliding left and right (hand gestures).</li>
-    <li><b>Same outputs as the public datasets.</b> One clip per recording is classified against the full CubeLearn class sets (6, 12, and 12 classes); pose is estimated at 10 frames per second; range, respiration, and heart rate once per 60 s recording; identity on 6.4 s windows against a gallery of 10 people enrolled in the open lab.</li>
-  </ul>
-
   <h3 class="sub">Results</h3>
   <div class="table-scroll">
   <table class="results">
@@ -203,13 +194,25 @@
   </div>
   <p class="note">Best baseline: per task the strongest baseline on the public datasets (URE, RDAT, URE, HuPRNet, URE, MUSIC, mmFormer, ResNet-18), over all recordings. Identity uses a gallery of 10 people.</p>
 
-  <h3 class="sub">Distance and posture</h3>
-  <ul class="facts">
-    <li><b>Activity and gestures</b> vary little with distance: for each task, 37–38 of 40 recordings are correct at 1.5 m and 35–38 of 40 at 3 m.</li>
-    <li><b>Range error</b> rises from 5.32–5.65 cm at 1.5 m to 5.84–6.17 cm at 3 m; <b>pose error</b> falls from 17.3–17.8 px to 15.3–15.6 px, as the person appears smaller in the image.</li>
-    <li><b>Respiration and heart-rate errors</b> stay within 0.62–0.71 and 3.28–3.47 bpm.</li>
-    <li><b>Identity</b> reaches 91.8% in the open lab, where clothing matches enrollment, and 87.1–89.2% in the office, car, and bedroom, where participants wear different clothes.</li>
-  </ul>
+  <div class="row even">
+    <div>
+      <h3 class="sub">Protocol</h3>
+      <ul class="facts">
+        <li><b>Seven conditions.</b> In the open lab, each participant sits and stands at 1.5 m and 3 m. Participants sit at 1.5 m in the office and at 1 m in the parked car, and lie at 1.5 m in the bedroom.</li>
+        <li><b>490 recordings of 60 s.</b> In each condition, one still recording and six CubeLearn actions: clapping and waving the right hand (activity), swiping left and right (arm gestures), and sliding left and right (hand gestures).</li>
+        <li><b>Same outputs as the public datasets.</b> One clip per recording is classified against the full CubeLearn class sets (6, 12, and 12 classes); pose is estimated at 10 frames per second; range, respiration, and heart rate once per 60 s recording; identity on 6.4 s windows against a gallery of 10 people enrolled in the open lab.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="sub">Distance and posture</h3>
+      <ul class="facts">
+        <li><b>Activity and gestures</b> vary little with distance: for each task, 37–38 of 40 recordings are correct at 1.5 m and 35–38 of 40 at 3 m.</li>
+        <li><b>Range error</b> rises from 5.32–5.65 cm at 1.5 m to 5.84–6.17 cm at 3 m; <b>pose error</b> falls from 17.3–17.8 px to 15.3–15.6 px, as the person appears smaller in the image.</li>
+        <li><b>Respiration and heart-rate errors</b> stay within 0.62–0.71 and 3.28–3.47 bpm.</li>
+        <li><b>Identity</b> reaches 91.8% in the open lab, where clothing matches enrollment, and 87.1–89.2% in the office, car, and bedroom, where participants wear different clothes.</li>
+      </ul>
+    </div>
+  </div>
 </section>
 
 <section id="pi" class="wrap">
@@ -224,20 +227,6 @@
       <li><b>8.7 ms</b> to calibrate a new user from one sample per class</li>
       <li><b>8.07 s</b> for all eight outputs in one process, 4.74 s of them for the 60 s recording</li>
     </ul>
-  </div>
-</section>
-
-<section id="bibtex" class="wrap">
-  <h2>BibTeX</h2>
-  <div class="bib">
-    <button class="copy" type="button" data-copy="bibtex-text">Copy</button>
-<pre id="bibtex-text">@misc{xiao2027radarprism,
-  title  = {RadarPrism: Splitting mmWave Signals into One Coordinate Graph
-            for Multi-Task Human Sensing},
-  author = {Xiao, Liyang and Yan, Qiben},
-  year   = {2027},
-  note   = {Under submission}
-}</pre>
   </div>
 </section>
 
