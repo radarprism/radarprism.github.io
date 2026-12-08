@@ -21,9 +21,9 @@
     </p>
     <p class="affil">Michigan State University</p>
     <nav class="buttons" aria-label="Links">
-      <a class="btn disabled" id="btn-paper" aria-disabled="true">Paper (coming soon)</a>
-      <a class="btn disabled" id="btn-code" aria-disabled="true">Code (coming soon)</a>
-      <a class="btn" href="#video">Video</a>
+      <a class="btn" href="#method">Method</a>
+      <a class="btn" href="#public">Public datasets</a>
+      <a class="btn" href="#ours">Real world</a>
       <a class="btn" href="#bibtex">BibTeX</a>
     </nav>
     <p class="tagline">One mmWave radar, one coordinate graph, eight sensing tasks.</p>
@@ -47,9 +47,9 @@
 <section id="abstract" class="wrap prose">
   <h2>Abstract</h2>
   <p>A single millimeter-wave (mmWave) radar can recognize activities and gestures, identify and locate people, estimate their poses, and monitor breathing and heartbeat. Yet current systems typically train a separate model for each task. Learning a shared representation across these tasks poses three challenges. The tasks require observation windows ranging from 0.2 to 60 seconds, radar features vary across users and sensing positions, and labeled data are scarce for each task.</p>
-  <p>We present RadarPrism, a multi-task radar system, where each radar view measures a pair of physical coordinates, such as time and velocity or range and angle. RadarPrism represents each observation as a coordinate graph, whose nodes are the bins of these coordinates and whose edges are the radar views. RadarPrism addresses the three challenges with three techniques.</p>
-  <p>First, measurement-sized coordinates give each coordinate its own resolution and window, allowing a single graph to support tasks with different observation windows. Second, person-rooted composition locates the person without labels and uses that location as the range origin. It combines views through shared time–range cells to capture relations such as which velocities occur at which angles. Third, closed-form readers make predictions for all eight tasks. Seven readers have closed-form solutions, and only the pose reader requires gradient descent.</p>
-  <p>Across four public datasets and four real-world settings, RadarPrism ranks first on seven of eight tasks against the baselines. With 10% of the training data, it achieves 93.4% accuracy on activity and gesture recognition, compared with 77.6% for a pretrained encoder. Trained solely on public data, RadarPrism achieves up to 88.6% accuracy on these tasks in real-world settings, compared with 34.7% for the strongest baselines.</p>
+  <p>We present RadarPrism, a multi-task radar system that represents each observation as a coordinate graph. Each radar view measures a pair of physical coordinates, such as time and velocity or range and angle. Graph nodes represent coordinate bins, and weighted edges encode the radar measurements. Three techniques make this graph useful across tasks.</p>
+  <p>First, measurement-sized coordinates give each coordinate the resolution and observation window its measurement requires. Second, person-rooted composition estimates the person’s range without labels and uses it as the range origin. It combines views through shared time–range cells to capture relationships such as which velocities occur at which angles. Third, lightweight task-specific readers use the shared graph to make predictions. Classification and scalar estimation use closed-form readers that require few labels.</p>
+  <p>Across four public datasets, RadarPrism ranks first on seven of eight tasks. With 10% of the training data, it achieves 93.4% accuracy on activity and gesture recognition, compared with 77.6% for a pretrained encoder. Trained solely on public data and tested in four real-world settings, RadarPrism outperforms the strongest baselines on all eight tasks and reaches 85.0–88.6% accuracy on activity and gestures, compared with 31.6–34.7% for these baselines.</p>
 </section>
 
 <section id="method" class="wrap">
@@ -75,8 +75,8 @@
       <p>The person's range is estimated without labels and becomes the origin of the range nodes. Views are composed through the time–range cells they share, which recovers relations such as which velocities occur at which angles.</p>
     </article>
     <article class="card">
-      <h3>Closed-form readers</h3>
-      <p>Seven of the eight readers are ridge models or spectral estimators fitted in closed form on a CPU. A new user is calibrated in closed form from one labeled sample per class, and a new task needs only a new reader.</p>
+      <h3>Task-specific readers</h3>
+      <p>Lightweight readers predict each task from the shared graph, each at its own time scale. Classification and scalar estimation use closed-form readers fitted from few labels; only the pose reader and the learned residual require gradient descent. A new user is calibrated from one labeled sample per class, and a new task needs only a new reader.</p>
     </article>
   </div>
 
@@ -177,18 +177,14 @@
     <figure class="fig small"><img src="assets/photo/bedroom.png" alt="Bedroom setting." loading="lazy"><figcaption>Bedroom</figcaption></figure>
   </div>
 
-  <h3 class="sub">Eight outputs in each setting</h3>
-  <div class="gallery wide" data-list="ours_settings"></div>
+  <h3 class="sub">Protocol</h3>
+  <ul class="facts">
+    <li><b>Seven conditions.</b> In the open lab, each participant sits and stands at 1.5 m and 3 m. Participants sit at 1.5 m in the office and at 1 m in the parked car, and lie at 1.5 m in the bedroom.</li>
+    <li><b>490 recordings of 60 s.</b> In each condition, one still recording and six CubeLearn actions: clapping and waving the right hand (activity), swiping left and right (arm gestures), and sliding left and right (hand gestures).</li>
+    <li><b>Same outputs as the public datasets.</b> One clip per recording is classified against the full CubeLearn class sets (6, 12, and 12 classes); pose is estimated at 10 frames per second; range, respiration, and heart rate once per 60 s recording; identity on 6.4 s windows against a gallery of 10 people enrolled in the open lab.</li>
+  </ul>
 
-  <h3 class="sub">2-D pose</h3>
-  <div class="gallery wide" data-list="ours_pose"></div>
-
-  <h3 class="sub">Respiration and heart rate</h3>
-  <div class="gallery wide" data-list="ours_vitals"></div>
-
-  <h3 class="sub">The root follows the person</h3>
-  <div class="gallery" data-list="ours_positions"></div>
-
+  <h3 class="sub">Results</h3>
   <div class="table-scroll">
   <table class="results">
     <caption>Results in four real-world settings.</caption>
@@ -206,13 +202,19 @@
   </table>
   </div>
   <p class="note">Best baseline: per task the strongest baseline on the public datasets (URE, RDAT, URE, HuPRNet, URE, MUSIC, mmFormer, ResNet-18), over all recordings. Identity uses a gallery of 10 people.</p>
+
+  <h3 class="sub">Distance and posture</h3>
+  <ul class="facts">
+    <li><b>Activity and gestures</b> vary little with distance: for each task, 37–38 of 40 recordings are correct at 1.5 m and 35–38 of 40 at 3 m.</li>
+    <li><b>Range error</b> rises from 5.32–5.65 cm at 1.5 m to 5.84–6.17 cm at 3 m; <b>pose error</b> falls from 17.3–17.8 px to 15.3–15.6 px, as the person appears smaller in the image.</li>
+    <li><b>Respiration and heart-rate errors</b> stay within 0.62–0.71 and 3.28–3.47 bpm.</li>
+    <li><b>Identity</b> reaches 91.8% in the open lab, where clothing matches enrollment, and 87.1–89.2% in the office, car, and bedroom, where participants wear different clothes.</li>
+  </ul>
 </section>
 
 <section id="pi" class="wrap">
   <h2>Running on a Raspberry Pi 4B</h2>
   <p class="lead">One process loads one 7.9 MB model and produces all eight outputs on four CPU threads of a Raspberry Pi 4B, from the raw ADC samples to the output.</p>
-  <div class="gallery" data-list="pi_photos"></div>
-  <div class="media-slot" data-slot="pi-video"></div>
   <div class="two-col">
     <figure class="fig"><img src="assets/fig/fig_eval_cost.png" alt="Latency, peak memory, and model size on the Raspberry Pi 4B." loading="lazy"><figcaption>Latency, memory, and model size on a Raspberry Pi 4B. RadarPrism Resp./HR bars include range.</figcaption></figure>
     <ul class="facts">
