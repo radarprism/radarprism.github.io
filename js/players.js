@@ -19,6 +19,13 @@
     return e;
   }
 
+  function pct(x) {
+    if (x === null || x === undefined || Number.isNaN(x)) return '–';
+    if (x < 0.001) return '<0.1%';
+    if (x > 0.999) return '>99.9%';
+    return (100 * x).toFixed(1) + '%';
+  }
+
   function fmt(x, d) {
     return (x === null || x === undefined || Number.isNaN(x)) ? '–' : Number(x).toFixed(d);
   }
@@ -233,9 +240,9 @@
       const cls = k === 0 ? (p.label === truth ? 'bar correct' : 'bar wrong') : 'bar';
       const fill = el('span', { class: 'fill', style: 'width:' + Math.max(0, Math.min(1, p.score)) * 100 + '%' });
       const track = el('span', { class: 'track' }, [fill]);
-      bars.appendChild(el('div', { class: cls }, [el('span', { class: 'name', text: p.label, title: p.label }), track, el('span', { class: 'val', text: fmt(p.score, 2) })]));
+      bars.appendChild(el('div', { class: cls }, [el('span', { class: 'name', text: p.label, title: p.label }), track, el('span', { class: 'val', text: pct(p.score) })]));
     });
-    return el('div', {}, [bars, el('p', { class: 'truth', text: 'Performed: ' + (truth || '–') })]);
+    return el('div', {}, [el('p', { class: 'bars-title', text: 'Top-3 class scores · performed: ' + (truth || '–') }), bars]);
   }
 
   window.RPPlayers = { el, posePlayer, vitalsPlayer, vitalsMetrics, predBars };

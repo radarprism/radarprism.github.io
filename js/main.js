@@ -48,6 +48,7 @@
         if (item.image) parts.push(el('a', { href: item.image, target: '_blank', rel: 'noopener', title: 'Open full size' }, [
           el('img', { src: item.image, alt: item.alt || item.title || '', loading: 'lazy', class: 'white' })]));
         if (item.pred) parts.push(predBars(await getJSON(item.pred)));
+        item = Object.assign({}, item, { caption: '' });
       } else if (list === 'hupr' || list === 'ours_pose') {
         if (item.kpts) parts.push(posePlayer(await getJSON(item.kpts)));
         if (item.video) parts.push(video(item.video, item.poster, item.title));
