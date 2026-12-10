@@ -30,6 +30,8 @@ Every path is relative to the site root. Empty lists show a placeholder.
 
 Common fields: `title`; `caption` is one sentence shown under the sample; `alt` describes an image for screen readers.
 
+The `pose_frames` manifest object maps each in-house sample ID to an ordered list of frames. Each frame has a `time` in seconds and a `src` path to a PNG. The sample ID matches the figure's `data-pose-sample` attribute in `index.html`.
+
 ## Prediction file (`pred`, CubeLearn)
 
 ```json
@@ -73,7 +75,7 @@ The first bar is green when it equals `true_label`, red otherwise.
 
 - JSON: at most 300 KB each, three decimals.
 - Video: MP4 (H.264), muted, at most 15 MB per clip; one PNG poster per video.
-- Images: PNG or JPG, at least 1600 px wide for figures.
+- Images: PNG or JPG. Aim for at least 1600 px wide for new figures and keep the native resolution of imported raster exports and pose frames.
 
 ## Local test
 

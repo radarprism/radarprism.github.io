@@ -161,6 +161,46 @@
     }
   }
 
+  function renderPoseSequences(sequences) {
+    document.querySelectorAll('[data-pose-sample]').forEach(figure => {
+      const frames = sequences[figure.dataset.poseSample];
+      if (!frames || frames.length < 2) return;
+
+      const image = figure.querySelector('img');
+      const poseLabel = figure.getAttribute('aria-label');
+      const play = el('button', { type: 'button', text: 'Play', 'aria-label': 'Play ' + poseLabel });
+      const controls = el('div', { class: 'controls' }, [play]);
+      let index = 0;
+      let timer = null;
+
+      function advance() {
+        const next = (index + 1) % frames.length;
+        const interval = next === 0
+          ? frames[index].time - frames[index - 1].time
+          : frames[next].time - frames[index].time;
+        timer = setTimeout(() => {
+          index = next;
+          image.src = frames[index].src;
+          advance();
+        }, Math.round(interval * 1000));
+      }
+
+      play.addEventListener('click', () => {
+        if (timer === null) {
+          advance();
+        } else {
+          clearTimeout(timer);
+          timer = null;
+        }
+        const action = timer === null ? 'Play' : 'Pause';
+        play.textContent = action;
+        play.setAttribute('aria-label', action + ' ' + poseLabel);
+      });
+
+      figure.insertBefore(controls, figure.querySelector('figcaption'));
+    });
+  }
+
   function setLinks(manifest) {
     const links = manifest.links || {};
     [['btn-paper', links.paper, 'Paper'], ['btn-code', links.code, 'Code']].forEach(([id, href, label]) => {
@@ -180,6 +220,6 @@
   if (useFixtures) document.getElementById('fixture-banner').hidden = false;
 
   getJSON(MANIFEST)
-    .then(m => { setLinks(m); renderSlots(m); return renderLists(m); })
+    .then(m => { setLinks(m); renderSlots(m); renderPoseSequences(m.pose_frames || {}); return renderLists(m); })
     .catch(e => { console.warn('manifest:', e); renderSlots({}); renderLists({}); });
 })();

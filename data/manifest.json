@@ -152,5 +152,37 @@
         "caption": "Diagonal Down, correct (score 0.9981)."
       }
     ]
+  },
+  "pose_frames": {
+    "sample-01": [
+      {"time": 0.4, "src": "assets/in-house/sample-01-pose-0400ms.png"},
+      {"time": 0.5, "src": "assets/in-house/sample-01-pose-0500ms.png"},
+      {"time": 0.6, "src": "assets/in-house/sample-01-pose-0600ms.png"},
+      {"time": 0.7, "src": "assets/in-house/sample-01-pose-0700ms.png"},
+      {"time": 0.8, "src": "assets/in-house/sample-01-pose-0800ms.png"},
+      {"time": 0.9, "src": "assets/in-house/sample-01-pose-0900ms.png"},
+      {"time": 1.0, "src": "assets/in-house/sample-01-pose-1000ms.png"},
+      {"time": 1.1, "src": "assets/in-house/sample-01-pose-1100ms.png"},
+      {"time": 1.2, "src": "assets/in-house/sample-01-pose-1200ms.png"},
+      {"time": 1.3, "src": "assets/in-house/sample-01-pose-1300ms.png"},
+      {"time": 1.4, "src": "assets/in-house/sample-01-pose-1400ms.png"},
+      {"time": 1.5, "src": "assets/in-house/sample-01-pose-1500ms.png"},
+      {"time": 1.6, "src": "assets/in-house/sample-01-pose-1600ms.png"}
+    ],
+    "sample-02": [
+      {"time": 0.4, "src": "assets/in-house/sample-02-pose-0400ms.png"},
+      {"time": 0.5, "src": "assets/in-house/sample-02-pose-0500ms.png"},
+      {"time": 0.6, "src": "assets/in-house/sample-02-pose-0600ms.png"},
+      {"time": 0.7, "src": "assets/in-house/sample-02-pose-0700ms.png"},
+      {"time": 0.8, "src": "assets/in-house/sample-02-pose-0800ms.png"},
+      {"time": 0.9, "src": "assets/in-house/sample-02-pose-0900ms.png"},
+      {"time": 1.0, "src": "assets/in-house/sample-02-pose-1000ms.png"},
+      {"time": 1.1, "src": "assets/in-house/sample-02-pose-1100ms.png"},
+      {"time": 1.2, "src": "assets/in-house/sample-02-pose-1200ms.png"},
+      {"time": 1.3, "src": "assets/in-house/sample-02-pose-1300ms.png"},
+      {"time": 1.4, "src": "assets/in-house/sample-02-pose-1400ms.png"},
+      {"time": 1.5, "src": "assets/in-house/sample-02-pose-1500ms.png"},
+      {"time": 1.6, "src": "assets/in-house/sample-02-pose-1600ms.png"}
+    ]
   }
 }
