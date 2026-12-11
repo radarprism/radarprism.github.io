@@ -73,9 +73,10 @@ h3.subsub { font-size: 1.12rem; font-weight: 650; margin: 32px 0 8px; letter-spa
 .stat .lbl { display: block; margin-top: 5px; color: var(--muted); font-size: .8rem; line-height: 1.45; }
 
 .prose::before { content: none; }
+.prose .section-title { text-align: center; }
 .prose p { margin: 0 0 1em; }
 .prose p:last-child { margin-bottom: 0; }
-.abstract-copy { max-width: 86ch; }
+.abstract-copy { max-width: 86ch; margin-inline: auto; }
 
 /* Figures, charts and tables */
 .fig { min-width: 0; margin: 15px 0 20px; }
